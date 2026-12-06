@@ -38,3 +38,20 @@ npm-debug.log*
 *.pem
 .DS_Store
 Thumbs.db
+
+# Archery game temporary files and generated screenshots
+/archery-game/tmp/
+/archery-game/temp/
+/archery-game/screenshots/
+/archery-game/*.png
+/archery-game/*.jpg
+/archery-game/*.jpeg
+
+# Archery game raw design assets
+/archery-game/design-raw/
+/archery-game/assets/raw/
+
+# Future backend (placeholder)
+/server/node_modules
+/server/.env
+/server/uploads
