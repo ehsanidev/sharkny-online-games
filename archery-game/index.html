@@ -7,12 +7,11 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a href="../index.html" class="back-to-hub">← Back to Arcade</a>
 
   <!-- صفحه انتخاب کاراکتر و تجهیزات -->
   <div id="setup-screen" class="screen active">
     <h1>🏹 تیراندازی با کمان</h1>
-
-    <!-- تعداد بازیکن -->
     <section class="panel">
       <h2>حالت بازی</h2>
       <div class="btn-group">
@@ -20,8 +19,6 @@
         <button class="mode-btn" data-mode="2">دو‌نفره</button>
       </div>
     </section>
-
-    <!-- کاراکتر بازیکن ۱ -->
     <section class="panel" id="p1-panel">
       <h2>بازیکن ۱</h2>
       <div class="btn-group">
@@ -29,8 +26,6 @@
         <button class="char-btn" data-char="girl">دختر 👧</button>
       </div>
     </section>
-
-    <!-- کاراکتر بازیکن ۲ -->
     <section class="panel hidden" id="p2-panel">
       <h2>بازیکن ۲</h2>
       <div class="btn-group">
@@ -38,8 +33,6 @@
         <button class="char-btn" data-char="girl">دختر 👧</button>
       </div>
     </section>
-
-    <!-- انتخاب کمان -->
     <section class="panel">
       <h2>انتخاب کمان و تیر</h2>
       <div class="btn-group" id="bow-group">
@@ -50,8 +43,6 @@
         <button class="bow-btn" data-bow="shortbow">کمان کوتاه</button>
       </div>
     </section>
-
-    <!-- انتخاب سیبل -->
     <section class="panel">
       <h2>انتخاب سیبل</h2>
       <div class="btn-group" id="target-group">
@@ -59,24 +50,20 @@
         <button class="target-btn" data-target="round">صفحه گرد راه‌راه</button>
       </div>
     </section>
-
     <section class="panel timer-option">
       <label for="enable-round-timer">
         <input id="enable-round-timer" type="checkbox" /> فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)
       </label>
     </section>
-
     <button id="start-btn" class="start-btn">شروع بازی</button>
   </div>
 
-  <!-- صفحه بازی -->
   <div id="game-screen" class="screen">
     <div id="hud">
       <span id="turn-label">نوبت: بازیکن ۱</span>
       <span id="score-label">امتیاز: ۰ - ۰</span>
     </div>
     <canvas id="game-canvas"></canvas>
-
     <div id="game-over-screen" class="game-over hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
       <div class="game-over-card">
         <h2 id="game-over-title">پایان بازی</h2>

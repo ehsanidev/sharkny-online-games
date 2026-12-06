@@ -1,5 +1,4 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-
 body { background: #1e2a38; color: #fff; min-height: 100vh; }
 .screen { display: none; padding: 20px; }
 .screen.active { display: block; }
@@ -10,13 +9,24 @@ h2 { font-size: 1rem; margin-bottom: 10px; color: #9ecbff; }
 .btn-group button { background: #3d4f63; color: #fff; border: 2px solid transparent; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
 .btn-group button:hover { background: #4e6280; }
 .btn-group button.active { border-color: #ffcc00; background: #556b8a; }
+.timer-option label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.timer-option input { width: 18px; height: 18px; accent-color: #28a745; }
 .start-btn { display: block; margin: 25px auto; padding: 15px 50px; font-size: 1.2rem; background: #28a745; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
 .start-btn:hover { background: #218838; }
 .hidden { display: none !important; }
 #game-screen { position: relative; padding: 0; }
-#hud { display: flex; justify-content: space-between; padding: 10px 20px; background: #0f1a24; font-size: 1.1rem; }
+#hud { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; min-height: 60px; padding: 8px 20px; background: #0f1a24; font-size: 1rem; }
+.timer-widget { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 0.9rem; }
+#turn-timer-widget { flex-wrap: wrap; min-width: 170px; }
+.timer-track { width: 110px; height: 9px; overflow: hidden; border-radius: 999px; background: #40505e; }
+#turn-bar { width: 100%; height: 100%; border-radius: inherit; background: #28a745; transition: width 0.08s linear, background-color 0.15s ease; }
+#turn-bar.urgent { background: #e53935; }
+#round-timer-widget[hidden] { display: none; }
 #game-canvas { display: block; width: 100%; height: calc(100vh - 60px); background: linear-gradient(#87ceeb, #e0f7ff); touch-action: none; }
 .game-over { position: absolute; inset: 60px 0 0; z-index: 20; display: grid; place-items: center; background: rgba(15, 26, 36, 0.78); }
 .game-over-card { width: min(420px, calc(100% - 32px)); padding: 28px 24px; text-align: center; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: #1e2a38; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
 .game-over-card h2 { margin-bottom: 14px; font-size: 1.5rem; }
 .game-over-card p { margin: 8px 0; }
+.back-to-hub { position: fixed; top: 16px; right: 16px; z-index: 30; padding: 9px 16px; border-radius: 999px; background: rgba(15, 26, 36, 0.86); color: #fff; text-decoration: none; transition: background-color 0.2s ease; }
+.back-to-hub:hover { background: rgba(7, 13, 20, 0.98); }
+@media (max-width: 680px) { #hud { justify-content: center; padding: 8px 10px; font-size: 0.9rem; } #game-canvas { height: calc(100vh - 100px); } }

@@ -1,0 +1,46 @@
+.archery-intro {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(139, 90, 43, 0.14), rgba(26, 183, 255, 0.06));
+}
+
+.archery-intro p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.archery-badge {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(139, 90, 43, 0.35), rgba(255, 141, 45, 0.18));
+  box-shadow: 0 10px 24px rgba(139, 90, 43, 0.18);
+  font-size: 2rem;
+}
+
+.archery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.archery-actions .primary-btn {
+  background: linear-gradient(135deg, #a56a35, #d08a3d);
+}
+
+.archery-actions .secondary-btn {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+#archeryStatus { color: var(--muted); }

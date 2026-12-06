@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="archery-integration.css" />
   </head>
   <body>
     <div class="page-shell">
@@ -31,9 +32,7 @@
           <button class="nav-item" type="button" data-category="Sports">Sports</button>
         </nav>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color mode">
-          ☀️
-        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color mode">☀️</button>
       </header>
 
       <main class="content">
@@ -41,17 +40,12 @@
           <div class="hero-copy">
             <span class="eyebrow">NEON ARCADE</span>
             <h2>Play. Score. Repeat.</h2>
-            <p>
-              Dive into a retro game lounge packed with fast arcade action, brain puzzles,
-              racing challenges, and cool everyday mini-games.
-            </p>
-
+            <p>Dive into a retro game lounge packed with fast arcade action, brain puzzles, racing challenges, and cool everyday mini-games.</p>
             <div class="hero-actions">
               <button class="primary-btn" id="startBtn" type="button">Start Game</button>
               <button class="secondary-btn" id="browseBtn" type="button">Browse</button>
             </div>
           </div>
-
           <div class="hero-panel">
             <div class="arcade-display">
               <div class="display-label">TOP SCORE</div>
@@ -59,43 +53,28 @@
               <div class="score-sub">PLAYER ONE</div>
             </div>
             <div class="mini-stats">
-              <div class="stat-card">
-                <span>🚀</span>
-                <strong>120+</strong>
-                <small>Levels</small>
-              </div>
-              <div class="stat-card">
-                <span>🎮</span>
-                <strong>10</strong>
-                <small>Games</small>
-              </div>
+              <div class="stat-card"><span>🚀</span><strong>120+</strong><small>Levels</small></div>
+              <div class="stat-card"><span>🎮</span><strong>10</strong><small>Games</small></div>
             </div>
           </div>
         </section>
-
         <section class="toolbar">
           <div class="filters" id="filters"></div>
           <button class="primary-btn small" id="randomGameBtn" type="button">Random</button>
         </section>
-
         <section class="games-grid" id="gamesGrid"></section>
-
         <section class="game-panel">
           <div class="panel-header">
             <h3 id="panelTitle">Game Select</h3>
             <span id="panelBadge">READY</span>
           </div>
-
           <div id="gameArea" class="game-area">
-            <div class="empty-state">
-              <div class="empty-icon">🎉</div>
-              <p>Select a game to start.</p>
-            </div>
+            <div class="empty-state"><div class="empty-icon">🎉</div><p>Select a game to start.</p></div>
           </div>
         </section>
       </main>
     </div>
-
     <script src="script.js"></script>
+    <script src="archery-integration.js"></script>
   </body>
 </html>
