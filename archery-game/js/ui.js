@@ -1,4 +1,6 @@
-const UIState = {
+const STORAGE_KEY = "archery-game-settings";
+
+const DEFAULT_UI_STATE = {
   mode: 1,
   p1Char: "boy",
   p2Char: "boy",
@@ -6,6 +8,32 @@ const UIState = {
   target: "scarecrow",
   enableRoundTimer: false
 };
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved ? { ...DEFAULT_UI_STATE, ...saved } : { ...DEFAULT_UI_STATE };
+  } catch (error) {
+    return { ...DEFAULT_UI_STATE };
+  }
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(UIState));
+  } catch (error) {
+    console.warn("Could not save archery game settings.", error);
+  }
+}
+
+const UIState = loadSettings();
+
+function setActiveButton(selector, value, dataKey) {
+  document.querySelectorAll(selector).forEach(button => {
+    const active = button.dataset[dataKey] === String(value);
+    button.classList.toggle("active", active);
+  });
+}
 
 function bindBtnGroup(selector, key, onPick) {
   const btns = document.querySelectorAll(selector);
@@ -15,35 +43,40 @@ function bindBtnGroup(selector, key, onPick) {
       btn.classList.add("active");
       const val = btn.dataset[key];
       onPick(val);
+      saveSettings();
     });
   });
 }
 
 function initUI() {
-  // حالت بازی
+  setActiveButton(".mode-btn", UIState.mode, "mode");
+  setActiveButton("#p1-panel .char-btn", UIState.p1Char, "char");
+  setActiveButton("#p2-panel .char-btn", UIState.p2Char, "char");
+  setActiveButton(".bow-btn", UIState.bow, "bow");
+  setActiveButton(".target-btn", UIState.target, "target");
+
+  document.getElementById("p2-panel").classList.toggle("hidden", UIState.mode !== 2);
+
+  const roundTimerCheckbox = document.getElementById("enable-round-timer");
+  roundTimerCheckbox.checked = Boolean(UIState.enableRoundTimer);
+
   bindBtnGroup(".mode-btn", "mode", (val) => {
     UIState.mode = parseInt(val, 10);
     document.getElementById("p2-panel").classList.toggle("hidden", UIState.mode !== 2);
   });
 
-  // کاراکتر بازیکن ۱
   bindBtnGroup("#p1-panel .char-btn", "char", (val) => UIState.p1Char = val);
-
-  // کاراکتر بازیکن ۲
   bindBtnGroup("#p2-panel .char-btn", "char", (val) => UIState.p2Char = val);
-
-  // کمان
   bindBtnGroup(".bow-btn", "bow", (val) => UIState.bow = val);
-
-  // سیبل
   bindBtnGroup(".target-btn", "target", (val) => UIState.target = val);
 
-  document.getElementById("enable-round-timer").addEventListener("change", (event) => {
+  roundTimerCheckbox.addEventListener("change", (event) => {
     UIState.enableRoundTimer = event.target.checked;
+    saveSettings();
   });
 
-  // شروع
   document.getElementById("start-btn").addEventListener("click", () => {
+    saveSettings();
     document.getElementById("setup-screen").classList.remove("active");
     document.getElementById("game-screen").classList.add("active");
 
