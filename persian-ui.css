@@ -1,0 +1,8 @@
+* { font-family: "Vazirmatn", sans-serif; }
+body { direction: rtl; text-align: right; font-family: "Vazirmatn", "Rajdhani", sans-serif; line-height: 1.7; }
+.brand-copy h1, .hero-copy h2, .panel-header h3, .problem { font-family: "Vazirmatn", sans-serif; letter-spacing: 0; line-height: 1.4; }
+.score { font-family: "Orbitron", sans-serif; }
+.quiz-option { text-align: right; }
+.archery-intro { direction: rtl; text-align: right; }
+.archery-intro p { line-height: 1.8; }
+.archery-actions { flex-direction: row; }

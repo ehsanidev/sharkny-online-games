@@ -1,80 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sega Zone Arcade</title>
+    <title>سگا زون — سالن بازی</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="archery-integration.css" />
+    <link rel="stylesheet" href="persian-ui.css" />
   </head>
   <body>
     <div class="page-shell">
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark">SE</div>
-          <div class="brand-copy">
-            <span class="brand-tag">Arcade</span>
-            <h1>SEGA ZONE</h1>
-          </div>
+          <div class="brand-copy"><span class="brand-tag">بازی</span><h1>سگا زون</h1></div>
         </div>
-
-        <nav class="main-nav" aria-label="Main navigation">
-          <button class="nav-item active" type="button" data-category="All">Home</button>
-          <button class="nav-item" type="button" data-category="Action">Action</button>
-          <button class="nav-item" type="button" data-category="Puzzle">Puzzle</button>
-          <button class="nav-item" type="button" data-category="Racing">Racing</button>
-          <button class="nav-item" type="button" data-category="Sports">Sports</button>
+        <nav class="main-nav" aria-label="ناوبری اصلی">
+          <button class="nav-item active" type="button" data-category="All">خانه</button>
+          <button class="nav-item" type="button" data-category="Action">اکشن</button>
+          <button class="nav-item" type="button" data-category="Puzzle">پازل</button>
+          <button class="nav-item" type="button" data-category="Racing">مسابقه</button>
+          <button class="nav-item" type="button" data-category="Sports">ورزشی</button>
         </nav>
-
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color mode">☀️</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته">☀️</button>
       </header>
-
       <main class="content">
         <section class="hero">
           <div class="hero-copy">
-            <span class="eyebrow">NEON ARCADE</span>
-            <h2>Play. Score. Repeat.</h2>
-            <p>Dive into a retro game lounge packed with fast arcade action, brain puzzles, racing challenges, and cool everyday mini-games.</p>
-            <div class="hero-actions">
-              <button class="primary-btn" id="startBtn" type="button">Start Game</button>
-              <button class="secondary-btn" id="browseBtn" type="button">Browse</button>
-            </div>
+            <span class="eyebrow">آرکید نئون</span>
+            <h2>بازی کن. امتیاز بگیر. تکرار کن.</h2>
+            <p>به یک سالن بازی رترو شیرجه بزن — پر از اکشن سریع، پازل‌های ذهنی، چالش‌های مسابقه‌ای و مینی‌گیم‌های جذاب.</p>
+            <div class="hero-actions"><button class="primary-btn" id="startBtn" type="button">شروع بازی</button><button class="secondary-btn" id="browseBtn" type="button">مرور بازی‌ها</button></div>
           </div>
           <div class="hero-panel">
-            <div class="arcade-display">
-              <div class="display-label">TOP SCORE</div>
-              <div class="score">98,420</div>
-              <div class="score-sub">PLAYER ONE</div>
-            </div>
-            <div class="mini-stats">
-              <div class="stat-card"><span>🚀</span><strong>120+</strong><small>Levels</small></div>
-              <div class="stat-card"><span>🎮</span><strong>10</strong><small>Games</small></div>
-            </div>
+            <div class="arcade-display"><div class="display-label">بهترین امتیاز</div><div class="score">98,420</div><div class="score-sub">بازیکن یک</div></div>
+            <div class="mini-stats"><div class="stat-card"><span>🚀</span><strong>120+</strong><small>مرحله</small></div><div class="stat-card"><span>🎮</span><strong>10</strong><small>بازی</small></div></div>
           </div>
         </section>
-        <section class="toolbar">
-          <div class="filters" id="filters"></div>
-          <button class="primary-btn small" id="randomGameBtn" type="button">Random</button>
-        </section>
+        <section class="toolbar"><div class="filters" id="filters"></div><button class="primary-btn small" id="randomGameBtn" type="button">تصادفی</button></section>
         <section class="games-grid" id="gamesGrid"></section>
-        <section class="game-panel">
-          <div class="panel-header">
-            <h3 id="panelTitle">Game Select</h3>
-            <span id="panelBadge">READY</span>
-          </div>
-          <div id="gameArea" class="game-area">
-            <div class="empty-state"><div class="empty-icon">🎉</div><p>Select a game to start.</p></div>
-          </div>
-        </section>
+        <section class="game-panel"><div class="panel-header"><h3 id="panelTitle">انتخاب بازی</h3><span id="panelBadge">آماده</span></div><div id="gameArea" class="game-area"><div class="empty-state"><div class="empty-icon">🎉</div><p>یک بازی را انتخاب کنید تا شروع شود.</p></div></div></section>
       </main>
     </div>
     <script src="script.js"></script>
     <script src="archery-integration.js"></script>
+    <script src="persian-ui.js"></script>
   </body>
 </html>

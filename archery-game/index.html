@@ -4,81 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تیراندازی با کمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/persian-ui.css" />
 </head>
 <body>
-  <a href="../index.html" class="back-to-hub">← Back to Arcade</a>
-
-  <!-- صفحه انتخاب کاراکتر و تجهیزات -->
+  <a href="../index.html" class="back-to-hub">← بازگشت به سالن بازی</a>
   <div id="setup-screen" class="screen active">
     <h1>🏹 تیراندازی با کمان</h1>
-    <section class="panel">
-      <h2>حالت بازی</h2>
-      <div class="btn-group">
-        <button class="mode-btn active" data-mode="1">تک‌نفره</button>
-        <button class="mode-btn" data-mode="2">دو‌نفره</button>
-      </div>
-    </section>
-    <section class="panel" id="p1-panel">
-      <h2>بازیکن ۱</h2>
-      <div class="btn-group">
-        <button class="char-btn active" data-char="boy">پسر 👦</button>
-        <button class="char-btn" data-char="girl">دختر 👧</button>
-      </div>
-    </section>
-    <section class="panel hidden" id="p2-panel">
-      <h2>بازیکن ۲</h2>
-      <div class="btn-group">
-        <button class="char-btn active" data-char="boy">پسر 👦</button>
-        <button class="char-btn" data-char="girl">دختر 👧</button>
-      </div>
-    </section>
-    <section class="panel">
-      <h2>انتخاب کمان و تیر</h2>
-      <div class="btn-group" id="bow-group">
-        <button class="bow-btn active" data-bow="longbow">کمان بلند</button>
-        <button class="bow-btn" data-bow="recurve">کمان ریکرو</button>
-        <button class="bow-btn" data-bow="compound">کمان کامپوند</button>
-        <button class="bow-btn" data-bow="crossbow">کراس‌بو</button>
-        <button class="bow-btn" data-bow="shortbow">کمان کوتاه</button>
-      </div>
-    </section>
-    <section class="panel">
-      <h2>انتخاب سیبل</h2>
-      <div class="btn-group" id="target-group">
-        <button class="target-btn active" data-target="scarecrow">مترسک</button>
-        <button class="target-btn" data-target="round">صفحه گرد راه‌راه</button>
-      </div>
-    </section>
-    <section class="panel timer-option">
-      <label for="enable-round-timer">
-        <input id="enable-round-timer" type="checkbox" /> فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)
-      </label>
-    </section>
+    <section class="panel"><h2>حالت بازی</h2><div class="btn-group"><button class="mode-btn active" data-mode="1">تک‌نفره</button><button class="mode-btn" data-mode="2">دو‌نفره</button></div></section>
+    <section class="panel" id="p1-panel"><h2>بازیکن ۱</h2><div class="btn-group"><button class="char-btn active" data-char="boy">پسر 👦</button><button class="char-btn" data-char="girl">دختر 👧</button></div></section>
+    <section class="panel hidden" id="p2-panel"><h2>بازیکن ۲</h2><div class="btn-group"><button class="char-btn active" data-char="boy">پسر 👦</button><button class="char-btn" data-char="girl">دختر 👧</button></div></section>
+    <section class="panel"><h2>انتخاب کمان و تیر</h2><div class="btn-group" id="bow-group"><button class="bow-btn active" data-bow="longbow">کمان بلند</button><button class="bow-btn" data-bow="recurve">کمان ریکرو</button><button class="bow-btn" data-bow="compound">کمان کامپوند</button><button class="bow-btn" data-bow="crossbow">کمان چلیپا</button><button class="bow-btn" data-bow="shortbow">کمان کوتاه</button></div></section>
+    <section class="panel"><h2>انتخاب سیبل</h2><div class="btn-group" id="target-group"><button class="target-btn active" data-target="scarecrow">مترسک</button><button class="target-btn" data-target="round">صفحه گرد راه‌راه</button></div></section>
+    <section class="panel timer-option"><label for="enable-round-timer"><input id="enable-round-timer" type="checkbox" /> فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)</label></section>
     <button id="start-btn" class="start-btn">شروع بازی</button>
   </div>
-
-  <div id="game-screen" class="screen">
-    <div id="hud">
-      <span id="turn-label">نوبت: بازیکن ۱</span>
-      <span id="score-label">امتیاز: ۰ - ۰</span>
-    </div>
-    <canvas id="game-canvas"></canvas>
-    <div id="game-over-screen" class="game-over hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
-      <div class="game-over-card">
-        <h2 id="game-over-title">پایان بازی</h2>
-        <p id="game-over-scores"></p>
-        <p id="game-over-winner"></p>
-        <button id="play-again-btn" class="start-btn" type="button">Play Again</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/bow.js"></script>
-  <script src="js/target.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/main.js"></script>
+  <div id="game-screen" class="screen"><div id="hud"><span id="turn-label">نوبت: بازیکن ۱</span><span id="score-label">امتیاز: ۰ - ۰</span></div><canvas id="game-canvas"></canvas><div id="game-over-screen" class="game-over hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title"><div class="game-over-card"><h2 id="game-over-title">پایان بازی</h2><p id="game-over-scores"></p><p id="game-over-winner"></p><button id="play-again-btn" class="start-btn" type="button">بازی مجدد</button></div></div></div>
+  <script src="js/bow.js"></script><script src="js/target.js"></script><script src="js/player.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
 </body>
 </html>

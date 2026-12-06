@@ -1,0 +1,5 @@
+* { font-family: "Vazirmatn", sans-serif; }
+body { font-family: "Vazirmatn", "Rajdhani", sans-serif; line-height: 1.7; direction: rtl; }
+.back-to-hub { left: 12px; right: auto; }
+#hud, .panel, .game-over-card { direction: rtl; }
+.game-over-card, .panel { text-align: right; }

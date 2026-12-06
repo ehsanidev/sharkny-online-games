@@ -30,11 +30,9 @@ class Game {
 
   setupPlayers() {
     const y = this.canvas.height - 60;
-
     this.players.push(new Player(0, this.config.p1Char, this.config.bow));
     this.players[0].baseX = this.canvas.width * 0.12;
     this.players[0].baseY = y;
-
     if (this.config.mode === 2) {
       this.players.push(new Player(1, this.config.p2Char, this.config.bow));
       this.players[1].baseX = this.canvas.width * 0.25;
@@ -48,7 +46,6 @@ class Game {
       const t = e.touches ? e.touches[0] : e;
       return { x: t.clientX - rect.left, y: t.clientY - rect.top };
     };
-
     const onDown = (e) => {
       const p = this.currentPlayer();
       if (!p || p.arrowsLeft <= 0) return;
@@ -56,20 +53,17 @@ class Game {
       p.chargeStart = performance.now();
       this.updateAim(getPos(e));
     };
-
     const onMove = (e) => {
       const p = this.currentPlayer();
       if (!p || !p.charging) return;
       this.updateAim(getPos(e));
     };
-
     const onUp = () => {
       const p = this.currentPlayer();
       if (!p || !p.charging) return;
       p.charging = false;
       this.shoot(p);
     };
-
     this.canvas.addEventListener("mousedown", onDown);
     this.canvas.addEventListener("mousemove", onMove);
     this.canvas.addEventListener("mouseup", onUp);
@@ -83,7 +77,6 @@ class Game {
     const dx = pos.x - (p.baseX + 20);
     const dy = pos.y - (p.baseY - 50);
     p.angle = Math.atan2(dy, dx);
-    // قدرت بر اساس زمان نگه‌داشتن
     const held = (performance.now() - p.chargeStart) / 1200;
     p.power = Math.min(1, Math.max(0.2, held));
   }
@@ -91,38 +84,24 @@ class Game {
   shoot(p) {
     if (p.arrowsLeft <= 0) return;
     p.arrowsLeft--;
-
     const speed = 14 * p.bow.speed;
     const power = p.bow.power * (0.5 + p.power * 0.9);
-    const arrow = new Arrow(
-      p.baseX + 20,
-      p.baseY - 50,
-      p.angle,
-      speed,
-      power
-    );
+    const arrow = new Arrow(p.baseX + 20, p.baseY - 50, p.angle, speed, power);
     this.arrows.push(arrow);
     this.pendingShooter = p;
   }
 
-  currentPlayer() {
-    return this.players[this.currentTurn];
-  }
+  currentPlayer() { return this.players[this.currentTurn]; }
 
   nextTurn() {
     if (this.players.length === 1) {
-      // تک‌نفره: فقط تا اتمام تیرها
       if (this.players[0].arrowsLeft <= 0) this.endGame();
       return;
     }
     this.currentTurn = (this.currentTurn + 1) % this.players.length;
-    // اگر بازیکن تیر ندارد، نوبت رد شود
     let guard = 0;
     while (this.currentPlayer().arrowsLeft <= 0 && guard++ < 10) {
-      if (this.players.every(pl => pl.arrowsLeft <= 0)) {
-        this.endGame();
-        return;
-      }
+      if (this.players.every(pl => pl.arrowsLeft <= 0)) { this.endGame(); return; }
       this.currentTurn = (this.currentTurn + 1) % this.players.length;
     }
   }
@@ -141,56 +120,38 @@ class Game {
   endGame() {
     this.gameOver = true;
     this.players.forEach(player => { player.charging = false; });
-
     document.getElementById("game-over-overlay")?.remove();
-
     const overlay = document.createElement("div");
     overlay.id = "game-over-overlay";
-
     const box = document.createElement("div");
     box.className = "game-over-box";
-
     const title = document.createElement("h2");
     title.textContent = "🏁 پایان بازی!";
     box.appendChild(title);
-
     this.players.forEach(player => {
       const row = document.createElement("div");
       row.className = "final-score-row";
-
       const character = document.createElement("span");
       character.textContent = player.char === "boy" ? "👦" : "👧";
-
       const playerLabel = document.createElement("span");
       playerLabel.textContent = `بازیکن ${player.index + 1}`;
-
       const score = document.createElement("strong");
       score.textContent = String(player.score);
-
       row.append(character, playerLabel, score);
       box.appendChild(row);
     });
-
     const actions = document.createElement("div");
     actions.className = "game-over-actions";
-
     const playAgainButton = document.createElement("button");
     playAgainButton.id = "play-again-btn";
     playAgainButton.className = "go-btn primary";
     playAgainButton.textContent = "🔁 بازی مجدد";
-    playAgainButton.addEventListener("click", () => {
-      overlay.remove();
-      this.restart();
-    });
-
+    playAgainButton.addEventListener("click", () => { overlay.remove(); this.restart(); });
     const backButton = document.createElement("button");
     backButton.id = "back-hub-btn";
     backButton.className = "go-btn secondary";
-    backButton.textContent = "🏠 بازگشت به Arcade";
-    backButton.addEventListener("click", () => {
-      window.location.href = "../index.html";
-    });
-
+    backButton.textContent = "🏠 بازگشت به سالن بازی";
+    backButton.addEventListener("click", () => { window.location.href = "../index.html"; });
     actions.append(playAgainButton, backButton);
     box.appendChild(actions);
     overlay.appendChild(box);
@@ -203,7 +164,6 @@ class Game {
     this.arrows = [];
     this.currentTurn = 0;
     this.pendingShooter = null;
-
     this.players.forEach(player => {
       player.score = 0;
       player.arrowsLeft = 5;
@@ -211,7 +171,6 @@ class Game {
       player.angle = -Math.PI / 4;
       player.power = 0.8;
     });
-
     this.loop();
   }
 
@@ -221,48 +180,33 @@ class Game {
     g.addColorStop(1, "#e0f7ff");
     this.ctx.fillStyle = g;
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-
-    // زمین
     this.ctx.fillStyle = "#7cb342";
     this.ctx.fillRect(0, this.canvas.height - 60, this.canvas.width, 60);
   }
 
   drawHUD() {
     const p = this.currentPlayer();
-    document.getElementById("turn-label").textContent =
-      `نوبت: بازیکن ${p.index + 1} (${p.char === "boy" ? "پسر" : "دختر"}) — تیر باقی‌مانده: ${p.arrowsLeft}`;
-    document.getElementById("score-label").textContent =
-      `امتیاز: ${this.players.map(pl => pl.score).join(" - ")}`;
+    document.getElementById("turn-label").textContent = `نوبت: بازیکن ${p.index + 1} (${p.char === "boy" ? "پسر" : "دختر"}) — تیر باقی‌مانده: ${p.arrowsLeft}`;
+    document.getElementById("score-label").textContent = `امتیاز: ${this.players.map(pl => pl.score).join(" - ")}`;
   }
 
   loop() {
     if (this.gameOver) return;
-
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.drawBackground();
-
     this.target.draw(this.ctx, this.targetX, this.targetY);
-
     this.players.forEach(p => p.draw(this.ctx));
-
     this.arrows.forEach(a => {
       a.update();
       if (a.alive) this.checkHit(a);
       if (a.alive) a.draw(this.ctx);
     });
-
-    // حذف تیرهای مرده و رفتن به نوبت بعد
     const before = this.arrows.length;
     this.arrows = this.arrows.filter(a => a.alive);
     if (before > 0 && this.arrows.length === 0) {
-      // تیر در حال پرواز تمام شد => نوبت بعد
       const p = this.pendingShooter;
-      if (p) {
-        this.pendingShooter = null;
-        this.nextTurn();
-      }
+      if (p) { this.pendingShooter = null; this.nextTurn(); }
     }
-
     this.drawHUD();
     requestAnimationFrame(this.loop);
   }
