@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تیراندازی با کمان</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- صفحه انتخاب کاراکتر و تجهیزات -->
+  <div id="setup-screen" class="screen active">
+    <h1>🏹 تیراندازی با کمان</h1>
+
+    <!-- تعداد بازیکن -->
+    <section class="panel">
+      <h2>حالت بازی</h2>
+      <div class="btn-group">
+        <button class="mode-btn active" data-mode="1">تک‌نفره</button>
+        <button class="mode-btn" data-mode="2">دو‌نفره</button>
+      </div>
+    </section>
+
+    <!-- کاراکتر بازیکن ۱ -->
+    <section class="panel" id="p1-panel">
+      <h2>بازیکن ۱</h2>
+      <div class="btn-group">
+        <button class="char-btn active" data-char="boy">پسر 👦</button>
+        <button class="char-btn" data-char="girl">دختر 👧</button>
+      </div>
+    </section>
+
+    <!-- کاراکتر بازیکن ۲ -->
+    <section class="panel hidden" id="p2-panel">
+      <h2>بازیکن ۲</h2>
+      <div class="btn-group">
+        <button class="char-btn active" data-char="boy">پسر 👦</button>
+        <button class="char-btn" data-char="girl">دختر 👧</button>
+      </div>
+    </section>
+
+    <!-- انتخاب کمان -->
+    <section class="panel">
+      <h2>انتخاب کمان و تیر</h2>
+      <div class="btn-group" id="bow-group">
+        <button class="bow-btn active" data-bow="longbow">کمان بلند</button>
+        <button class="bow-btn" data-bow="recurve">کمان ریکرو</button>
+        <button class="bow-btn" data-bow="compound">کمان کامپوند</button>
+        <button class="bow-btn" data-bow="crossbow">کراس‌بو</button>
+        <button class="bow-btn" data-bow="shortbow">کمان کوتاه</button>
+      </div>
+    </section>
+
+    <!-- انتخاب سیبل -->
+    <section class="panel">
+      <h2>انتخاب سیبل</h2>
+      <div class="btn-group" id="target-group">
+        <button class="target-btn active" data-target="scarecrow">مترسک</button>
+        <button class="target-btn" data-target="round">صفحه گرد راه‌راه</button>
+      </div>
+    </section>
+
+    <button id="start-btn" class="start-btn">شروع بازی</button>
+  </div>
+
+  <!-- صفحه بازی -->
+  <div id="game-screen" class="screen">
+    <div id="hud">
+      <span id="turn-label">نوب��: بازیکن ۱</span>
+      <span id="score-label">امتیاز: ۰ - ۰</span>
+    </div>
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <script src="js/bow.js"></script>
+  <script src="js/target.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
