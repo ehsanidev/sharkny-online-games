@@ -40,6 +40,15 @@ h2 { font-size: 1rem; margin-bottom: 10px; color: #9ecbff; }
   background: #556b8a;
 }
 
+.timer-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.timer-option input { width: 18px; height: 18px; accent-color: #28a745; }
+
 .start-btn {
   display: block;
   margin: 25px auto;
@@ -60,11 +69,45 @@ h2 { font-size: 1rem; margin-bottom: 10px; color: #9ecbff; }
 
 #hud {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  min-height: 60px;
+  padding: 8px 20px;
   background: #0f1a24;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
+
+.timer-widget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+#turn-timer-widget { flex-wrap: wrap; min-width: 170px; }
+
+.timer-track {
+  width: 110px;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #40505e;
+}
+
+#turn-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #28a745;
+  transition: width 0.08s linear, background-color 0.15s ease;
+}
+
+#turn-bar.urgent { background: #e53935; }
+
+#round-timer-widget[hidden] { display: none; }
 
 #game-canvas {
   display: block;
@@ -72,4 +115,9 @@ h2 { font-size: 1rem; margin-bottom: 10px; color: #9ecbff; }
   height: calc(100vh - 60px);
   background: linear-gradient(#87ceeb, #e0f7ff);
   touch-action: none;
+}
+
+@media (max-width: 680px) {
+  #hud { justify-content: center; padding: 8px 10px; font-size: 0.9rem; }
+  #game-canvas { height: calc(100vh - 100px); }
 }

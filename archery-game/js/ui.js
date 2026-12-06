@@ -3,7 +3,8 @@ const UIState = {
   p1Char: "boy",
   p2Char: "boy",
   bow: "longbow",
-  target: "scarecrow"
+  target: "scarecrow",
+  enableRoundTimer: false
 };
 
 function bindBtnGroup(selector, key, onPick) {
@@ -37,6 +38,10 @@ function initUI() {
   // سیبل
   bindBtnGroup(".target-btn", "target", (val) => UIState.target = val);
 
+  document.getElementById("enable-round-timer").addEventListener("change", (event) => {
+    UIState.enableRoundTimer = event.target.checked;
+  });
+
   // شروع
   document.getElementById("start-btn").addEventListener("click", () => {
     document.getElementById("setup-screen").classList.remove("active");
@@ -48,7 +53,8 @@ function initUI() {
       p1Char: UIState.p1Char,
       p2Char: UIState.p2Char,
       bow: UIState.bow,
-      target: UIState.target
+      target: UIState.target,
+      enableRoundTimer: UIState.enableRoundTimer
     });
   });
 }

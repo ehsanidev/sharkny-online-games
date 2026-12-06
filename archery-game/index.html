@@ -60,14 +60,28 @@
       </div>
     </section>
 
+    <section class="panel timer-option">
+      <label for="enable-round-timer">
+        <input id="enable-round-timer" type="checkbox" />
+        فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)
+      </label>
+    </section>
+
     <button id="start-btn" class="start-btn">شروع بازی</button>
   </div>
 
   <!-- صفحه بازی -->
   <div id="game-screen" class="screen">
     <div id="hud">
-      <span id="turn-label">نوب��: بازیکن ۱</span>
+      <span id="turn-label">نوبت: بازیکن ۱</span>
       <span id="score-label">امتیاز: ۰ - ۰</span>
+      <div class="timer-widget" id="turn-timer-widget">
+        <span>زمان نوبت: <strong id="turn-timer">۲۰</strong> ثانیه</span>
+        <div class="timer-track" role="progressbar" aria-label="زمان باقی‌مانده نوبت" aria-valuemin="0" aria-valuemax="20">
+          <div id="turn-bar"></div>
+        </div>
+      </div>
+      <span class="timer-widget" id="round-timer-widget">زمان دور: <strong id="round-timer">۹۰</strong> ثانیه</span>
     </div>
     <canvas id="game-canvas"></canvas>
   </div>

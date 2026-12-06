@@ -2,16 +2,26 @@ class Game {
   constructor(canvas, config) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.config = config; // { mode, p1Char, p2Char, bow, target }
+    this.config = config; // { mode, p1Char, p2Char, bow, target, enableRoundTimer }
 
     this.players = [];
     this.arrows = [];
     this.currentTurn = 0;
+    this.turnId = 0;
     this.targetKey = config.target;
     this.target = TARGETS[config.target];
     this.targetX = 0;
     this.targetY = 0;
     this.windForce = this.randomWind();
+    this.turnDuration = 20;
+    this.roundDuration = 90;
+    this.turnTimeLeft = this.turnDuration;
+    this.roundTimeLeft = this.roundDuration;
+    this.roundTimerEnabled = Boolean(config.enableRoundTimer);
+    const now = performance.now();
+    this.turnDeadline = now + this.turnDuration * 1000;
+    this.roundDeadline = this.roundTimerEnabled ? now + this.roundDuration * 1000 : null;
+    this.gameOver = false;
 
     this.resize();
     window.addEventListener("resize", () => this.resize());
@@ -56,7 +66,7 @@ class Game {
 
     const onDown = (e) => {
       const p = this.currentPlayer();
-      if (!p || p.arrowsLeft <= 0) return;
+      if (this.gameOver || !p || p.arrowsLeft <= 0 || p.charging) return;
       p.charging = true;
       p.chargeStart = performance.now();
       this.updateAim(getPos(e));
@@ -70,7 +80,7 @@ class Game {
 
     const onUp = () => {
       const p = this.currentPlayer();
-      if (!p || !p.charging) return;
+      if (this.gameOver || !p || !p.charging) return;
       p.charging = false;
       this.shoot(p);
     };
@@ -78,23 +88,25 @@ class Game {
     this.canvas.addEventListener("mousedown", onDown);
     this.canvas.addEventListener("mousemove", onMove);
     this.canvas.addEventListener("mouseup", onUp);
+    this.canvas.addEventListener("mouseleave", onUp);
     this.canvas.addEventListener("touchstart", (e) => { e.preventDefault(); onDown(e); }, { passive: false });
     this.canvas.addEventListener("touchmove", (e) => { e.preventDefault(); onMove(e); }, { passive: false });
     this.canvas.addEventListener("touchend", onUp);
+    this.canvas.addEventListener("touchcancel", onUp);
   }
 
   updateAim(pos) {
     const p = this.currentPlayer();
+    if (!p) return;
     const dx = pos.x - (p.baseX + 20);
     const dy = pos.y - (p.baseY - 50);
     p.angle = Math.atan2(dy, dx);
-    // قدرت بر اساس زمان نگه‌داشتن
     const held = (performance.now() - p.chargeStart) / 1200;
     p.power = Math.min(1, Math.max(0.2, held));
   }
 
   shoot(p) {
-    if (p.arrowsLeft <= 0) return;
+    if (this.gameOver || p.arrowsLeft <= 0) return;
     p.arrowsLeft--;
 
     const speed = 14 * p.bow.speed;
@@ -107,50 +119,93 @@ class Game {
       power,
       this.windForce
     );
+    arrow.shooter = p;
+    arrow.turnId = this.turnId;
     this.arrows.push(arrow);
-    this.pendingShooter = p;
   }
 
   currentPlayer() {
     return this.players[this.currentTurn];
   }
 
-  nextTurn() {
-    if (this.players.length === 1) {
-      // تک‌نفره: فقط تا اتمام تیرها
-      if (this.players[0].arrowsLeft <= 0) this.endGame();
+  updateTimers(now) {
+    this.turnTimeLeft = Math.max(0, (this.turnDeadline - now) / 1000);
+
+    if (this.roundTimerEnabled) {
+      this.roundTimeLeft = Math.max(0, (this.roundDeadline - now) / 1000);
+      if (this.roundTimeLeft <= 0) {
+        this.endGame(true);
+        return false;
+      }
+    }
+
+    if (this.turnTimeLeft <= 0) {
+      this.handleTurnTimeout(now);
+    }
+    return !this.gameOver;
+  }
+
+  handleTurnTimeout(now) {
+    const player = this.currentPlayer();
+    if (player) {
+      player.charging = false;
+      if (player.arrowsLeft > 0) player.arrowsLeft--;
+    }
+    this.nextTurn(now);
+  }
+
+  nextTurn(now = performance.now()) {
+    if (this.players.every(player => player.arrowsLeft <= 0)) {
+      this.endGame();
       return;
     }
-    this.currentTurn = (this.currentTurn + 1) % this.players.length;
-    // اگر بازیکن تیر ندارد، نوبت رد شود
-    let guard = 0;
-    while (this.currentPlayer().arrowsLeft <= 0 && guard++ < 10) {
-      if (this.players.every(pl => pl.arrowsLeft <= 0)) {
-        this.endGame();
-        return;
-      }
+
+    if (this.players.length > 1) {
       this.currentTurn = (this.currentTurn + 1) % this.players.length;
+      let guard = 0;
+      while (this.currentPlayer().arrowsLeft <= 0 && guard++ < this.players.length) {
+        this.currentTurn = (this.currentTurn + 1) % this.players.length;
+      }
+    } else if (this.currentPlayer().arrowsLeft <= 0) {
+      this.endGame();
+      return;
     }
+
+    this.turnId++;
+    this.turnDeadline = now + this.turnDuration * 1000;
+    this.turnTimeLeft = this.turnDuration;
   }
 
   checkHit(arrow) {
     if (this.target.hitTest(arrow.x, arrow.y, this.targetX, this.targetY)) {
       const pts = this.target.score(arrow.x, arrow.y, this.targetX, this.targetY);
-      const shooter = this.pendingShooter;
-      if (shooter) shooter.score += pts;
+      if (arrow.shooter) arrow.shooter.score += pts;
       arrow.alive = false;
       return true;
     }
     return false;
   }
 
-  endGame() {
+  endGame(roundExpired = false) {
+    if (this.gameOver) return;
     this.gameOver = true;
-    const msg = this.players
-      .map(p => `بازیکن ${p.index + 1}: ${p.score}`)
-      .join("\n");
+    this.turnDeadline = null;
+    this.roundDeadline = null;
+    this.players.forEach(player => { player.charging = false; });
+
+    const scores = this.players.map(player => `بازیکن ${player.index + 1}: ${player.score}`);
+    let message = `پایان بازی!\n${scores.join("\n")}`;
+    if (roundExpired) {
+      const highScore = Math.max(...this.players.map(player => player.score));
+      const winners = this.players.filter(player => player.score === highScore);
+      const winnerText = winners.length > 1
+        ? "مساوی!"
+        : `برنده: بازیکن ${winners[0].index + 1}`;
+      message += `\n${winnerText}`;
+    }
+
     setTimeout(() => {
-      alert("پایان بازی!\n" + msg);
+      alert(message);
       location.reload();
     }, 300);
   }
@@ -162,7 +217,6 @@ class Game {
     this.ctx.fillStyle = g;
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-    // زمین
     this.ctx.fillStyle = "#7cb342";
     this.ctx.fillRect(0, this.canvas.height - 60, this.canvas.width, 60);
   }
@@ -200,41 +254,54 @@ class Game {
   }
 
   drawHUD() {
-    const p = this.currentPlayer();
-    document.getElementById("turn-label").textContent =
-      `نوبت: بازیکن ${p.index + 1} (${p.char === "boy" ? "پسر" : "دختر"}) — تیر باقی‌مانده: ${p.arrowsLeft}`;
+    const player = this.currentPlayer();
+    const turnTimer = document.getElementById("turn-timer");
+    const turnBar = document.getElementById("turn-bar");
+    const turnProgress = Math.max(0, Math.min(1, this.turnTimeLeft / this.turnDuration));
+
+    if (player) {
+      document.getElementById("turn-label").textContent =
+        `نوبت: بازیکن ${player.index + 1} (${player.char === "boy" ? "پسر" : "دختر"}) — تیر باقی‌مانده: ${player.arrowsLeft}`;
+    }
     document.getElementById("score-label").textContent =
-      `امتیاز: ${this.players.map(pl => pl.score).join(" - ")}`;
+      `امتیاز: ${this.players.map(p => p.score).join(" - ")}`;
+    turnTimer.textContent = Math.ceil(this.turnTimeLeft).toLocaleString("fa-IR");
+    turnBar.style.width = `${turnProgress * 100}%`;
+    turnBar.classList.toggle("urgent", this.turnTimeLeft < 5);
+    turnBar.parentElement.setAttribute("aria-valuenow", String(Math.ceil(this.turnTimeLeft)));
+
+    const roundWidget = document.getElementById("round-timer-widget");
+    roundWidget.hidden = !this.roundTimerEnabled;
+    if (this.roundTimerEnabled) {
+      document.getElementById("round-timer").textContent =
+        Math.ceil(this.roundTimeLeft).toLocaleString("fa-IR");
+    }
   }
 
-  loop() {
+  loop(now = performance.now()) {
     if (this.gameOver) return;
+    if (!this.updateTimers(now)) return;
 
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.drawBackground();
     this.drawWindIndicator();
-
     this.target.draw(this.ctx, this.targetX, this.targetY);
+    this.players.forEach(player => player.draw(this.ctx));
 
-    this.players.forEach(p => p.draw(this.ctx));
-
-    this.arrows.forEach(a => {
-      a.update();
-      if (a.alive) this.checkHit(a);
-      if (a.alive) a.draw(this.ctx);
+    const completedTurnIds = new Set();
+    this.arrows.forEach(arrow => {
+      arrow.update();
+      if (arrow.alive) this.checkHit(arrow);
+      if (arrow.alive) arrow.draw(this.ctx);
+      else completedTurnIds.add(arrow.turnId);
     });
+    this.arrows = this.arrows.filter(arrow => arrow.alive);
 
-    // حذف تیرهای مرده و رفتن به نوبت بعد
-    const before = this.arrows.length;
-    this.arrows = this.arrows.filter(a => a.alive);
-    if (before > 0 && this.arrows.length === 0) {
-      // تیر در حال پرواز تمام شد => نوبت بعد و باد تازه برای تیر بعدی
-      const p = this.pendingShooter;
-      if (p) {
-        this.pendingShooter = null;
-        this.windForce = this.randomWind();
-        this.nextTurn();
-      }
+    // Only advance after the active turn's arrow(s) finish. Timed-out shots
+    // can remain in flight without affecting the newly active player's timer.
+    if (completedTurnIds.has(this.turnId) && !this.arrows.some(arrow => arrow.turnId === this.turnId)) {
+      this.windForce = this.randomWind();
+      this.nextTurn(now);
     }
 
     this.drawHUD();
