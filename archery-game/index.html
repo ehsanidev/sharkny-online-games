@@ -62,8 +62,7 @@
 
     <section class="panel timer-option">
       <label for="enable-round-timer">
-        <input id="enable-round-timer" type="checkbox" />
-        فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)
+        <input id="enable-round-timer" type="checkbox" /> فعال‌کردن زمان‌سنج دور (۹۰ ثانیه)
       </label>
     </section>
 
@@ -75,15 +74,17 @@
     <div id="hud">
       <span id="turn-label">نوبت: بازیکن ۱</span>
       <span id="score-label">امتیاز: ۰ - ۰</span>
-      <div class="timer-widget" id="turn-timer-widget">
-        <span>زمان نوبت: <strong id="turn-timer">۲۰</strong> ثانیه</span>
-        <div class="timer-track" role="progressbar" aria-label="زمان باقی‌مانده نوبت" aria-valuemin="0" aria-valuemax="20">
-          <div id="turn-bar"></div>
-        </div>
-      </div>
-      <span class="timer-widget" id="round-timer-widget">زمان دور: <strong id="round-timer">۹۰</strong> ثانیه</span>
     </div>
     <canvas id="game-canvas"></canvas>
+
+    <div id="game-over-screen" class="game-over hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+      <div class="game-over-card">
+        <h2 id="game-over-title">پایان بازی</h2>
+        <p id="game-over-scores"></p>
+        <p id="game-over-winner"></p>
+        <button id="play-again-btn" class="start-btn" type="button">Play Again</button>
+      </div>
+    </div>
   </div>
 
   <script src="js/bow.js"></script>
