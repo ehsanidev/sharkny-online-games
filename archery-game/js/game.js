@@ -11,6 +11,7 @@ class Game {
     this.target = TARGETS[config.target];
     this.targetX = 0;
     this.targetY = 0;
+    this.windForce = this.randomWind();
 
     this.resize();
     window.addEventListener("resize", () => this.resize());
@@ -19,6 +20,10 @@ class Game {
     this.setupPlayers();
     this.loop = this.loop.bind(this);
     requestAnimationFrame(this.loop);
+  }
+
+  randomWind() {
+    return Math.random() * 2 - 1;
   }
 
   resize() {
@@ -99,7 +104,8 @@ class Game {
       p.baseY - 50,
       p.angle,
       speed,
-      power
+      power,
+      this.windForce
     );
     this.arrows.push(arrow);
     this.pendingShooter = p;
@@ -161,6 +167,38 @@ class Game {
     this.ctx.fillRect(0, this.canvas.height - 60, this.canvas.width, 60);
   }
 
+  drawWindIndicator() {
+    const ctx = this.ctx;
+    const centerX = this.canvas.width - 90;
+    const centerY = 42;
+    const direction = Math.sign(this.windForce) || 1;
+    const arrowLength = 18 + Math.abs(this.windForce) * 24;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(15, 26, 36, 0.72)";
+    ctx.fillRect(this.canvas.width - 175, 12, 160, 60);
+    ctx.fillStyle = "#fff";
+    ctx.font = "14px Tahoma, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`باد: ${Math.abs(this.windForce).toFixed(2)}`, centerX, 31);
+
+    ctx.strokeStyle = "#f1c40f";
+    ctx.fillStyle = "#f1c40f";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(centerX - direction * arrowLength / 2, centerY + 12);
+    ctx.lineTo(centerX + direction * arrowLength / 2, centerY + 12);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(centerX + direction * arrowLength / 2, centerY + 12);
+    ctx.lineTo(centerX + direction * (arrowLength / 2 - 8), centerY + 6);
+    ctx.lineTo(centerX + direction * (arrowLength / 2 - 8), centerY + 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   drawHUD() {
     const p = this.currentPlayer();
     document.getElementById("turn-label").textContent =
@@ -174,6 +212,7 @@ class Game {
 
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.drawBackground();
+    this.drawWindIndicator();
 
     this.target.draw(this.ctx, this.targetX, this.targetY);
 
@@ -189,10 +228,11 @@ class Game {
     const before = this.arrows.length;
     this.arrows = this.arrows.filter(a => a.alive);
     if (before > 0 && this.arrows.length === 0) {
-      // تیر در حال پرواز تمام شد => نوبت بعد
+      // تیر در حال پرواز تمام شد => نوبت بعد و باد تازه برای تیر بعدی
       const p = this.pendingShooter;
       if (p) {
         this.pendingShooter = null;
+        this.windForce = this.randomWind();
         this.nextTurn();
       }
     }
