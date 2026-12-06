@@ -19,7 +19,10 @@
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark">SE</div>
-          <div class="brand-copy"><span class="brand-tag">بازی</span><h1>سگا زون</h1></div>
+          <div class="brand-copy">
+            <span class="brand-tag">بازی</span>
+            <h1>سگا زون</h1>
+          </div>
         </div>
         <nav class="main-nav" aria-label="ناوبری اصلی">
           <button class="nav-item active" type="button" data-category="All">خانه</button>
@@ -36,20 +39,40 @@
             <span class="eyebrow">آرکید نئون</span>
             <h2>بازی کن. امتیاز بگیر. تکرار کن.</h2>
             <p>به یک سالن بازی رترو شیرجه بزن — پر از اکشن سریع، پازل‌های ذهنی، چالش‌های مسابقه‌ای و مینی‌گیم‌های جذاب.</p>
-            <div class="hero-actions"><button class="primary-btn" id="startBtn" type="button">شروع بازی</button><button class="secondary-btn" id="browseBtn" type="button">مرور بازی‌ها</button></div>
+            <div class="hero-actions">
+              <button class="primary-btn" id="startBtn" type="button">شروع بازی</button>
+              <button class="secondary-btn" id="browseBtn" type="button">مرور بازی‌ها</button>
+            </div>
           </div>
           <div class="hero-panel">
-            <div class="arcade-display"><div class="display-label">بهترین امتیاز</div><div class="score">98,420</div><div class="score-sub">بازیکن یک</div></div>
-            <div class="mini-stats"><div class="stat-card"><span>🚀</span><strong>120+</strong><small>مرحله</small></div><div class="stat-card"><span>🎮</span><strong>10</strong><small>بازی</small></div></div>
+            <div class="arcade-display">
+              <div class="display-label">بهترین امتیاز</div>
+              <div class="score">98,420</div>
+              <div class="score-sub">بازیکن یک</div>
+            </div>
+            <div class="mini-stats">
+              <div class="stat-card"><span>🚀</span><strong>120+</strong><small>مرحله</small></div>
+              <div class="stat-card"><span>🎮</span><strong>10</strong><small>بازی</small></div>
+            </div>
           </div>
         </section>
-        <section class="toolbar"><div class="filters" id="filters"></div><button class="primary-btn small" id="randomGameBtn" type="button">تصادفی</button></section>
+        <section class="toolbar">
+          <div class="filters" id="filters"></div>
+          <button class="primary-btn small" id="randomGameBtn" type="button">تصادفی</button>
+        </section>
         <section class="games-grid" id="gamesGrid"></section>
-        <section class="game-panel"><div class="panel-header"><h3 id="panelTitle">انتخاب بازی</h3><span id="panelBadge">آماده</span></div><div id="gameArea" class="game-area"><div class="empty-state"><div class="empty-icon">🎉</div><p>یک بازی را انتخاب کنید تا شروع شود.</p></div></div></section>
+        <section class="game-panel">
+          <div class="panel-header">
+            <h3 id="panelTitle">انتخاب بازی</h3>
+            <span id="panelBadge">آماده</span>
+          </div>
+          <div id="gameArea" class="game-area">
+            <div class="empty-state"><div class="empty-icon">🎉</div><p>یک بازی را انتخاب کنید تا شروع شود.</p></div>
+          </div>
+        </section>
       </main>
     </div>
     <script src="script.js"></script>
-    <script src="archery-integration.js"></script>
     <script src="persian-ui.js"></script>
   </body>
 </html>
