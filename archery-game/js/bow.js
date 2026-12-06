@@ -7,12 +7,13 @@ const BOWS = {
 };
 
 class Arrow {
-  constructor(x, y, angle, speed, power) {
+  constructor(x, y, angle, speed, power, windForce = 0) {
     this.x = x;
     this.y = y;
     this.vx = Math.cos(angle) * speed * power;
     this.vy = Math.sin(angle) * speed * power;
     this.gravity = 0.35;
+    this.windForce = windForce;
     this.alive = true;
     this.trail = [];
   }
@@ -21,6 +22,7 @@ class Arrow {
     this.trail.push({ x: this.x, y: this.y });
     if (this.trail.length > 10) this.trail.shift();
 
+    this.vx += this.windForce * 0.012;
     this.vy += this.gravity;
     this.x += this.vx;
     this.y += this.vy;
